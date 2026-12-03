@@ -1,4 +1,4 @@
-/* Casa Mika Boracay — site behaviour (no dependencies) */
+/* Casa Mika Boracay: site behaviour (no dependencies) */
 (() => {
   'use strict';
 
