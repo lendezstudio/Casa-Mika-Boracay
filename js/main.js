@@ -106,7 +106,9 @@
   const grid = $('#gallery-grid');
   const items = $$('.g-item', grid);
   const moreBtn = $('#gallery-more');
-  const LIMIT = window.matchMedia('(max-width: 759px)').matches ? 10 : 16;
+  // Show complete rows only: 2 columns on phones, 3 on tablets, 4 on desktop
+  const LIMIT = window.matchMedia('(max-width: 759px)').matches ? 10
+    : window.matchMedia('(max-width: 1099px)').matches ? 15 : 16;
   let filter = 'all';
   let expanded = false;
   const applyGallery = () => {
@@ -139,11 +141,13 @@
     let el;
     if (it.type === 'video') {
       el = document.createElement('video');
-      el.controls = true; el.playsInline = true; el.muted = true; el.autoplay = true; el.loop = true;
+      el.controls = true; el.playsInline = true; el.muted = !it.audio; el.autoplay = true; el.loop = !it.audio;
       if (it.poster) el.poster = it.poster;
       el.setAttribute('aria-label', it.caption || 'Video');
       addSources(el, it.src);
-      tryPlay(el);
+      const p = el.play();
+      // If the browser blocks sound, start muted; the visitor can unmute from the controls
+      if (p && p.catch) p.catch(() => { el.muted = true; tryPlay(el); });
     } else {
       el = document.createElement('img');
       el.src = it.src; el.alt = it.alt || it.caption || ''; el.decoding = 'async';
@@ -195,7 +199,7 @@
   });
 
   const toItem = el => el.dataset.type === 'video'
-    ? { type: 'video', src: el.dataset.src, poster: el.dataset.poster, caption: el.dataset.caption }
+    ? { type: 'video', src: el.dataset.src, poster: el.dataset.poster, caption: el.dataset.caption, audio: el.dataset.audio === '1' }
     : { type: 'image', src: el.dataset.full, caption: el.dataset.caption, alt: ($('img', el) || {}).alt };
 
   items.forEach(el => el.addEventListener('click', () => {
@@ -207,7 +211,7 @@
     openLB(noteBtns.map(n => ({ type: 'image', src: n.dataset.note, caption: n.dataset.caption, alt: n.dataset.caption })), i);
   }));
   $$('[data-film]').forEach(el => el.addEventListener('click', () => {
-    openLB([{ type: 'video', src: 'assets/video/villa-film', poster: 'assets/video/villa-film-poster.webp', caption: 'A walk through Casa Mika' }], 0);
+    openLB([{ type: 'video', src: 'assets/video/villa-film', poster: 'assets/video/villa-film-poster.webp', caption: 'A walk through Casa Mika', audio: true }], 0);
   }));
 
   /* ---------- Booking form → WhatsApp / email ---------- */
