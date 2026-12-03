@@ -165,7 +165,7 @@ h1 em, h2 em { font-style: italic; font-weight: 500; }
 .menu-open .site-header .nav-bar { color: var(--ivory); background: transparent; box-shadow: none; backdrop-filter: none; }
 .menu-open .site-header .brand { color: var(--gold); }
 .mobile-menu ul { list-style: none; margin: 0 0 2rem; padding: 0; display: grid; gap: .3rem; }
-.mobile-menu a { color: var(--ivory); text-decoration: none; font-family: var(--serif); font-size: clamp(2rem, 8vw, 2.8rem); line-height: 1.25; }
+.mobile-menu a { color: var(--ivory); text-decoration: none; font-family: var(--serif); font-size: clamp(1.45rem, 5.5vw, 1.9rem); line-height: 1.35; }
 .mobile-menu a:hover { color: var(--gold); }
 .mobile-menu .btn { justify-self: start; }
 .mobile-menu__meta { margin-top: 2rem; font-size: .9rem; color: rgba(247, 243, 234, .7); }
