@@ -1,0 +1,12 @@
+# Untouched source media (~160 MB) - kept locally, not published
+assets/originals/
+
+# Internal research and briefs - not for the public site
+docs/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+*.tmp
